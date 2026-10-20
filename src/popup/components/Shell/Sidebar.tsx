@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   ShieldCheck,
   BarChart2,
+  Camera,
   Settings,
   Sun,
   Moon,
@@ -17,6 +18,7 @@ const NAV_ITEMS: { id: ModuleId; label: string; Icon: React.FC<{ size?: number; 
   { id: 'home',     label: 'Beranda',      Icon: LayoutDashboard },
   { id: 'authen',   label: 'Authen',       Icon: ShieldCheck },
   { id: 'kinerja',  label: 'Kinerja Flow', Icon: BarChart2 },
+  { id: 'snap',     label: 'Snap Layar',   Icon: Camera },
 ];
 
 const BOTTOM_ITEMS: { id: ModuleId; label: string; Icon: React.FC<{ size?: number; strokeWidth?: number }> }[] = [

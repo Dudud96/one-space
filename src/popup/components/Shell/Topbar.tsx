@@ -8,6 +8,7 @@ const MODULE_TITLES: Record<string, string> = {
   home:     'Beranda',
   authen:   'Authen — 2FA Manager',
   kinerja:  'Kinerja Flow',
+  snap:     'Snap Layar — Screen Capture & Editor',
   settings: 'Pengaturan',
 };
 

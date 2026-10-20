@@ -4,6 +4,7 @@ import { Topbar } from './components/Shell/Topbar';
 import { HomePage } from './pages/HomePage';
 import { AuthenPage } from './pages/AuthenPage';
 import { KinerjaPage } from './pages/KinerjaPage';
+import { SnapPage } from './pages/SnapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { UpdateBanner } from './components/Update/UpdateBanner';
 import { UpdateModal } from './components/Update/UpdateModal';
@@ -48,6 +49,7 @@ export const App: React.FC = () => {
       case 'home':     return <HomePage />;
       case 'authen':   return <AuthenPage />;
       case 'kinerja':  return <KinerjaPage />;
+      case 'snap':     return <SnapPage />;
       case 'settings': return <SettingsPage onOpenUpdateModal={() => setShowModal(true)} />;
       default:         return <HomePage />;
     }

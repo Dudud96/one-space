@@ -2,7 +2,7 @@
 
 export type Theme = 'dark' | 'light';
 
-export type ModuleId = 'home' | 'authen' | 'kinerja' | 'settings';
+export type ModuleId = 'home' | 'authen' | 'kinerja' | 'snap' | 'settings';
 
 export interface NavItem {
   id: ModuleId;

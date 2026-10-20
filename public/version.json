@@ -1,13 +1,13 @@
 {
-  "version": "1.0.0",
-  "releaseDate": "2026-10-20",
-  "downloadUrl": "https://github.com/Dudud96/one-space/releases/download/v1.0.0/one-space-release.zip",
+  "version": "1.1.0",
+  "releaseDate": "2026-10-21",
+  "downloadUrl": "https://github.com/Dudud96/one-space/releases/download/v1.1.0/one-space-release.zip",
   "changelog": [
-    "Rilis perdana ONE SPACE — Command center operator sekolah",
-    "Modul Authen 2FA terintegrasi aman di browser",
-    "Shortcut akses cepat seluruh portal pendidikan Indonesia",
-    "Fitur otomatisasi centang tabel Dapodik",
-    "Sistem notifikasi pembaruan versi (In-App Update Checker)"
+    "Fitur Baru: Modul Snap Layar (Full Page Screen Capture & High-Res Editor)",
+    "Dukungan screenshot otomatis satu halaman penuh (scroll & stitch) tanpa terpotong",
+    "Fitur seleksi crop area layar langsung dan tangkap area terlihat",
+    "Editor tangkapan layar dengan anotasi teks, panah, crop, dan copy clipboard",
+    "Perbaikan kompatibilitas Web Crypto API TOTP"
   ],
   "instructions": "Ekstrak file ZIP dan timpa folder lama, lalu klik tombol Reload di chrome://extensions"
 }

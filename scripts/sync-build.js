@@ -21,5 +21,17 @@ if (fs.existsSync(dist)) {
     fs.cpSync(distAssets, rootAssets, { recursive: true, force: true });
   }
 
+  const distEditor = path.join(dist, 'editor');
+  const rootEditor = path.join(root, 'editor');
+  if (fs.existsSync(distEditor)) {
+    fs.cpSync(distEditor, rootEditor, { recursive: true, force: true });
+  }
+
+  const distScripts = path.join(dist, 'scripts');
+  const rootScripts = path.join(root, 'scripts');
+  if (fs.existsSync(distScripts)) {
+    fs.cpSync(distScripts, rootScripts, { recursive: true, force: true });
+  }
+
   console.log('[ONE SPACE] Root directory successfully synced with compiled dist assets!');
 }
