@@ -1,0 +1,32 @@
+{
+  "name": "one-space",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/prep-build.js && tsc -b && vite build && node scripts/sync-build.js",
+    "pack": "node scripts/prep-build.js && tsc -b && vite build && node scripts/sync-build.js && powershell -Command \"Compress-Archive -Path dist/* -DestinationPath one-space-release.zip -Force\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.3",
+    "@types/qrcode": "^1.5.6",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.469.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.33",
+    "@types/chrome": "^0.3.5",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  }
+}

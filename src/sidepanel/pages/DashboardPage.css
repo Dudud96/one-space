@@ -1,0 +1,511 @@
+/* ==========================================================================
+   ONE SPACE e-Kinerja Control Center Styles
+   ========================================================================== */
+
+.kinerja-control-center {
+  padding: 16px 16px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #090d16;
+  width: 100%;
+  box-sizing: border-box;
+  color: #f1f5f9;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-y: visible;
+}
+
+/* HEADER */
+.kcc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kcc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kcc-crest-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 70, 239, 0.25));
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kcc-crest {
+  color: #fbbf24;
+}
+
+.kcc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.kcc-subtitle {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.kcc-badge-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* STATUS BANNER */
+.kcc-status-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.kcc-status-banner.is-connected {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.kcc-status-banner.is-pending {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.kcc-status-banner.is-disconnected {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.kcc-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kcc-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-online {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.dot-pending {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+  animation: kccPulse 1.5s infinite;
+}
+
+.dot-offline {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+@keyframes kccPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.kcc-status-text {
+  font-size: 12px;
+  color: #f8fafc;
+  display: block;
+}
+
+.kcc-status-subtext {
+  font-size: 10.5px;
+  color: #94a3b8;
+  margin: 1px 0 0;
+}
+
+.kcc-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kcc-btn-widget-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.kcc-btn-widget-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.kcc-btn-refresh-status {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 5px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kcc-btn-refresh-status:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.kcc-btn-reload-portal {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  border: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.3);
+}
+
+.kcc-btn-reload-portal:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.kcc-btn-open-portal {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: none;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.kcc-btn-open-portal:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* TOAST */
+.kcc-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.kcc-toast--success {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.kcc-toast--warning {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.kcc-toast--info {
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+}
+
+/* CARDS */
+.kcc-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kcc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kcc-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.kcc-card-icon {
+  flex-shrink: 0;
+}
+
+.kcc-card-icon.gold { color: #f59e0b; }
+.kcc-card-icon.blue { color: #3b82f6; }
+.kcc-card-icon.cyan { color: #06b6d4; }
+.kcc-card-icon.emerald { color: #10b981; }
+
+.kcc-card-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.kcc-card-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: -4px 0 2px;
+  line-height: 1.35;
+}
+
+.kcc-tag {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.kcc-tag.gold {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+.kcc-tag.green {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.kcc-tag.cyan {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.35);
+  color: #22d3ee;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+.kcc-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kcc-label {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.kcc-select {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.kcc-select:focus {
+  border-color: #8b5cf6;
+}
+
+/* BUTTONS */
+.kcc-btn-hero-gradient {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.kcc-btn-hero-gradient:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5);
+}
+
+.kcc-btn-hero-gradient:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kcc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kcc-btn {
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.kcc-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kcc-btn-amber {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+.kcc-btn-amber:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.28);
+  color: #ffffff;
+}
+
+.kcc-btn-purple {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.35);
+  color: #c084fc;
+}
+.kcc-btn-purple:hover:not(:disabled) {
+  background: rgba(168, 85, 247, 0.28);
+  color: #ffffff;
+}
+
+.kcc-btn-blue {
+  background: rgba(14, 165, 233, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+}
+.kcc-btn-blue:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.28);
+  color: #ffffff;
+}
+
+.kcc-btn-green {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #34d399;
+}
+.kcc-btn-green:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.28);
+  color: #ffffff;
+}
+
+/* FOOTER SECTION */
+.kcc-footer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kcc-btn-clear-memory {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.kcc-btn-clear-memory:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.kcc-btn-clear-memory:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.kcc-footer-hint {
+  font-size: 10px;
+  color: #64748b;
+  text-align: center;
+  margin: 0;
+}
+
+.spin {
+  animation: kccSpin 1s linear infinite;
+}
+
+@keyframes kccSpin {
+  100% {
+    transform: rotate(360deg);
+  }
+}

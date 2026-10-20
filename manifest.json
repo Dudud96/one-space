@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "ONE SPACE",
+  "version": "1.0.0",
+  "description": "Command center untuk operator sekolah — Authen 2FA & Kinerja Flow dalam satu ruang.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*",
+    "https://api.github.com/*",
+    "https://e-kinerja.kemdikbud.go.id/*",
+    "https://kinerja.bkn.go.id/*",
+    "*://*.bkn.go.id/*",
+    "https://sp.datadik.kemdikbud.go.id/*",
+    "https://ptk.datadik.kemdikbud.go.id/*",
+    "https://sso.datadik.kemdikbud.go.id/*",
+    "*://*.datadik.kemdikbud.go.id/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "toggle_ekinerja": {
+      "suggested_key": {
+        "default": "Alt+K",
+        "mac": "Alt+K"
+      },
+      "description": "Buka atau tutup panel Asisten e-Kinerja"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/ekinerja.js-CeSLwwKA.js"
+      ],
+      "matches": [
+        "https://e-kinerja.kemdikbud.go.id/*",
+        "*://*.bkn.go.id/*",
+        "https://kinerja.bkn.go.id/*"
+      ],
+      "css": [
+        "src/content/ekinerja.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "js": [
+        "assets/datadik.ts-loader-dbnwfya7.js"
+      ],
+      "matches": [
+        "https://sp.datadik.kemdikbud.go.id/*",
+        "https://ptk.datadik.kemdikbud.go.id/*",
+        "https://sso.datadik.kemdikbud.go.id/*",
+        "*://*.datadik.kemdikbud.go.id/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "lib/*"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
+        "*://*.bkn.go.id/*",
+        "https://e-kinerja.kemdikbud.go.id/*",
+        "https://kinerja.bkn.go.id/*"
+      ],
+      "resources": [
+        "assets/ekinerja.js-CeSLwwKA.js"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
+        "*://*.datadik.kemdikbud.go.id/*",
+        "https://ptk.datadik.kemdikbud.go.id/*",
+        "https://sp.datadik.kemdikbud.go.id/*",
+        "https://sso.datadik.kemdikbud.go.id/*"
+      ],
+      "resources": [
+        "assets/_commonjsHelpers-CqkleIqs.js",
+        "assets/datadik.ts-RtfbWYXq.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

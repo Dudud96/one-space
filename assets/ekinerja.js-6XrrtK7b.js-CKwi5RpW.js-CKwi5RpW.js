@@ -1,0 +1,1 @@
+(function(){console.log("[ONE SPACE] Content script loaded on e-Kinerja portal."),chrome.runtime.onMessage.addListener((e,n,t)=>{if((e==null?void 0:e.action)==="GET_PAGE_INFO")return t({title:document.title,url:window.location.href,readyState:document.readyState}),!0})})();
