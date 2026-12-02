@@ -1,9 +1,44 @@
 import QRCode from 'qrcode';
 
 // ── ONE SPACE - Datadik 2FA & Auto Login Assistant ──────────────────────────
-// Supports: sp.datadik.kemdikbud.go.id & ptk.datadik.kemdikbud.go.id
+// Supports: *.datadik.kemdikbud.go.id & *.datadik.kemendikdasmen.go.id
 
 console.log('[ONE SPACE] Datadik 2FA Assistant active.');
+
+function revealPeranDialog(force = false): boolean {
+  const dlg = document.getElementById('dlgPeran') as HTMLElement | null;
+  if (!dlg) return false;
+  if (!force && dlg.dataset.osUserClosed === '1') return true;
+
+  if (!dlg.dataset.osCloseBound) {
+    dlg.dataset.osCloseBound = '1';
+    dlg.querySelectorAll('.js-dialog-close, .dialog-close-button, [data-role="dialog-close"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dlg.dataset.osUserClosed = '1';
+      });
+    });
+  }
+
+  const computed = window.getComputedStyle(dlg);
+  const isHidden =
+    dlg.style.visibility === 'hidden' ||
+    computed.visibility === 'hidden' ||
+    dlg.style.display === 'none' ||
+    computed.display === 'none' ||
+    dlg.hasAttribute('hidden');
+
+  if (isHidden || force) {
+    dlg.style.setProperty('visibility', 'visible', 'important');
+    if (dlg.style.display === 'none' || computed.display === 'none') {
+      dlg.style.setProperty('display', 'block', 'important');
+    }
+    dlg.style.setProperty('opacity', '1', 'important');
+    dlg.style.setProperty('z-index', '10000', 'important');
+    dlg.removeAttribute('hidden');
+    console.log('[ONE SPACE] #dlgPeran unhidden (visibility: visible !important).');
+  }
+  return true;
+}
 
 function base32Decode(s: string): Uint8Array {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -98,6 +133,8 @@ async function initDatadik2fa(force = false) {
   const is2fa =
     html.includes('verifikasi2fa') ||
     url.includes('verifikasi2fa') ||
+    html.includes('Autentikasi Dua Langkah') ||
+    document.getElementById('dlgPeran') !== null ||
     document.getElementById('totp_code') !== null ||
     document.querySelector('input[name*="totp" i], input[name*="kdtfa" i]') !== null ||
     document.querySelector('.dialog-actions') !== null;
@@ -106,6 +143,7 @@ async function initDatadik2fa(force = false) {
 
   console.log('[ONE SPACE] 2FA screen detected on Datadik portal.');
   isDatadikInitialized = true;
+  revealPeranDialog(force);
 
   // Parse parameters
   let spMode = false;
@@ -201,6 +239,7 @@ async function renderOneSpaceModal(
 
   const container = document.createElement('div');
   container.id = 'onespace-datadik-container';
+  document.body.appendChild(container);
 
   // Inject styles
   const style = document.createElement('style');
@@ -446,6 +485,11 @@ async function renderOneSpaceModal(
         <button class="os-btn-login" id="os-btn-submit-login">
           <span>⚡ Lanjut Masuk Otomatis</span>
         </button>
+        ${document.getElementById('dlgPeran') ? `
+          <button class="os-btn-login" id="os-btn-reveal-peran" style="margin-top: 8px; background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);">
+            <span>👁️ Tampilkan Peran Pengguna (#dlgPeran)</span>
+          </button>
+        ` : ''}
       </div>
     </div>
   `;
@@ -543,10 +587,14 @@ async function renderOneSpaceModal(
   };
 
   modal.querySelector('#os-btn-submit-login')?.addEventListener('click', handleAutoLogin);
+  modal.querySelector('#os-btn-reveal-peran')?.addEventListener('click', () => {
+    revealPeranDialog(true);
+    closeModal();
+  });
 
-  // 1. Inject Inline Button into .dialog-actions if available
+  // 1. Inject Inline Button into .dialog-actions if available (only once)
   const dialogActions = document.getElementsByClassName('dialog-actions')[0];
-  if (dialogActions) {
+  if (dialogActions && !document.getElementById('onespace-datadik-btn')) {
     const inlineBtn = document.createElement('button');
     inlineBtn.id = 'onespace-datadik-btn';
     inlineBtn.type = 'button';
@@ -573,8 +621,10 @@ async function renderOneSpaceModal(
   floatingBtn.addEventListener('click', openModal);
   document.body.appendChild(floatingBtn);
 
-  // Auto-open modal if on verifikasi2fa so operator doesn't need to do anything
-  openModal();
+  // Auto-open modal if on verifikasi2fa (and no #dlgPeran covering flow) so operator doesn't need to do anything
+  if (!document.getElementById('dlgPeran')) {
+    openModal();
+  }
 }
 
 // ── Background & On-Demand Message Listener ─────────────────────────────────
@@ -582,9 +632,15 @@ if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage)
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message?.action === 'TRIGGER_DATADIK_2FA') {
       initDatadik2fa(true).then(() => {
-        const btn = document.getElementById('onespace-floating-btn') || document.getElementById('onespace-datadik-btn');
-        if (btn) btn.click();
-        sendResponse({ success: true, message: 'Datadik 2FA triggered' });
+        const revealed = revealPeranDialog(true);
+        if (!revealed) {
+          const btn = document.getElementById('onespace-floating-btn') || document.getElementById('onespace-datadik-btn');
+          if (btn) btn.click();
+        }
+        sendResponse({
+          success: true,
+          message: revealed ? 'Dialog Peran Pengguna (#dlgPeran) ditampilkan!' : 'Datadik 2FA triggered'
+        });
       }).catch((err) => {
         sendResponse({ success: false, error: err.message });
       });
@@ -597,12 +653,15 @@ if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage)
 // ── MutationObserver for Dynamic / SPA Dialogs ──────────────────────────────
 let observerTimeout: any = null;
 const observer = new MutationObserver(() => {
+  revealPeranDialog();
   if (document.getElementById('onespace-datadik-container')) return;
   clearTimeout(observerTimeout);
   observerTimeout = setTimeout(() => {
     const html = document.documentElement.outerHTML;
     if (
       html.includes('verifikasi2fa') ||
+      html.includes('Autentikasi Dua Langkah') ||
+      document.getElementById('dlgPeran') ||
       document.querySelector('.dialog-actions') ||
       document.getElementById('totp_code')
     ) {
@@ -612,10 +671,20 @@ const observer = new MutationObserver(() => {
 });
 
 if (document.body) {
-  observer.observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['style', 'hidden']
+  });
 } else {
   document.addEventListener('DOMContentLoaded', () => {
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['style', 'hidden']
+    });
   });
 }
 

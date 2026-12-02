@@ -805,72 +805,86 @@
     // ==========================================
     // RENCANA AKSI: SALIN & TEMPEL
     // ==========================================
-    async function executeSalinAksi(isStandalone = true) {
-        // Cari tabel khusus Rencana Aksi, abaikan tabel profil / pejabat penilai
+    function getRencanaAksiRows() {
         const tables = Array.from(document.querySelectorAll('table'));
         const aksiTable = tables.find(t => {
             const txt = (t.innerText || '').toLowerCase();
             return txt.includes('rencana aksi') && !txt.includes('pejabat penilai kinerja');
         }) || tables.find(t => (t.innerText || '').toLowerCase().includes('target :')) || tables[tables.length - 1];
 
-        const rows = aksiTable ? Array.from(aksiTable.querySelectorAll('tbody tr')) : Array.from(document.querySelectorAll('table tbody tr'));
-        const dataRencanaAksi = [];
+        const rawRows = aksiTable
+            ? Array.from(aksiTable.querySelectorAll('tbody tr'))
+            : Array.from(document.querySelectorAll('table tbody tr'));
 
-        rows.forEach(tr => {
-            // Abaikan th / header
-            if (tr.querySelector('th') && !tr.querySelector('td')) return;
+        return rawRows
+            .map(tr => {
+                if (tr.querySelector('th') && !tr.querySelector('td')) return null;
+                const tds = Array.from(tr.querySelectorAll('td'));
+                if (tds.length === 0) return null;
 
-            // Cari kolom Rencana Aksi (biasanya kolom ke-3 atau terakhir)
-            const tds = Array.from(tr.querySelectorAll('td'));
-            if (tds.length === 0) return;
+                let tdAksi = tds[tds.length - 1];
+                const matchedTd = tds.find(td => /Target\s*:/i.test(td.innerText) || /Tambah|Edit|Hapus/i.test(td.innerText));
+                if (matchedTd) tdAksi = matchedTd;
 
-            let tdAksi = tds[tds.length - 1];
-            const matchedTd = tds.find(td => /Target\s*:/i.test(td.innerText) || /Tambah|Edit|Hapus/i.test(td.innerText));
-            if (matchedTd) tdAksi = matchedTd;
+                return { tr, tdAksi };
+            })
+            .filter(Boolean);
+    }
 
+    async function executeSalinAksi(isStandalone = true) {
+        const rows = getRencanaAksiRows();
+        const dataRencanaAksiByRow = [];
+
+        rows.forEach(({ tdAksi }) => {
             // Clone dan bersihkan tombol/badge
             const clone = tdAksi.cloneNode(true);
             clone.querySelectorAll('button, a, .btn, [role="button"], .badge').forEach(b => b.remove());
 
             const rawText = clone.innerText || tdAksi.innerText;
-            if (!/Target\s*:/i.test(rawText)) return;
+            const rowItems = [];
 
-            const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
-            let currentRencana = "";
+            if (/Target\s*:/i.test(rawText)) {
+                const lines = rawText.split('\n').map(l => l.trim()).filter(Boolean);
+                let currentRencana = "";
 
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                if (/Target\s*:/i.test(line)) {
-                    const parts = line.split(/Target\s*:/i);
-                    const targetTeks = (parts[1] || '').replace(/Tambah|Edit|Hapus/gi, '').trim();
-                    let rencanaTeks = (parts[0] || '').replace(/^\d+[\.\)]\s*/, '').replace(/Tambah|Edit|Hapus/gi, '').trim();
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (/Target\s*:/i.test(line)) {
+                        const parts = line.split(/Target\s*:/i);
+                        const targetTeks = (parts[1] || '').replace(/Tambah|Edit|Hapus/gi, '').trim();
+                        let rencanaTeks = (parts[0] || '').replace(/^\d+[\.\)]\s*/, '').replace(/Tambah|Edit|Hapus/gi, '').trim();
 
-                    if (!rencanaTeks && currentRencana) {
-                        rencanaTeks = currentRencana;
-                    }
+                        if (!rencanaTeks && currentRencana) {
+                            rencanaTeks = currentRencana;
+                        }
 
-                    if (rencanaTeks && targetTeks) {
-                        dataRencanaAksi.push({ rencana: rencanaTeks, target: targetTeks });
-                        currentRencana = "";
-                    }
-                } else {
-                    const cleaned = line.replace(/^\d+[\.\)]\s*/, '').replace(/Tambah|Edit|Hapus/gi, '').trim();
-                    if (cleaned && !cleaned.toLowerCase().includes('tambah')) {
-                        currentRencana = currentRencana ? `${currentRencana} ${cleaned}` : cleaned;
+                        if (rencanaTeks && targetTeks) {
+                            rowItems.push({ rencana: rencanaTeks, target: targetTeks });
+                            currentRencana = "";
+                        }
+                    } else {
+                        const cleaned = line.replace(/^\d+[\.\)]\s*/, '').replace(/Tambah|Edit|Hapus/gi, '').trim();
+                        if (cleaned && !cleaned.toLowerCase().includes('tambah')) {
+                            currentRencana = currentRencana ? `${currentRencana} ${cleaned}` : cleaned;
+                        }
                     }
                 }
             }
+
+            // Simpan per baris (termasuk [] jika baris RHK kosong) agar urutan baris tetap sesuai
+            dataRencanaAksiByRow.push(rowItems);
         });
 
-        if (dataRencanaAksi.length === 0) {
+        const totalItems = dataRencanaAksiByRow.reduce((sum, items) => sum + items.length, 0);
+        if (totalItems === 0) {
             showToastNotification('Gagal: Tidak ada Rencana Aksi yang ditemukan', 'warning');
             return { success: false, count: 0 };
         }
 
-        localStorage.setItem('ekinerja_saved_rencana_aksi', JSON.stringify(dataRencanaAksi));
-        setStatus(`Disalin: ${dataRencanaAksi.length} Rencana Aksi`, 'done');
-        showToastNotification(`📋 Berhasil Menyalin ${dataRencanaAksi.length} Rencana Aksi!`, 'blue');
-        return { success: true, count: dataRencanaAksi.length, data: dataRencanaAksi };
+        localStorage.setItem('ekinerja_saved_rencana_aksi', JSON.stringify(dataRencanaAksiByRow));
+        setStatus(`Disalin: ${totalItems} Rencana Aksi`, 'done');
+        showToastNotification(`📋 Berhasil Menyalin ${totalItems} Rencana Aksi (${dataRencanaAksiByRow.length} baris)!`, 'blue');
+        return { success: true, count: totalItems, data: dataRencanaAksiByRow };
     }
 
     async function executeTempelAksi(isStandalone = true) {
@@ -880,40 +894,61 @@
             return { success: false, reason: 'Belum ada data disalin' };
         }
 
-        const dataRencanaAksi = JSON.parse(raw);
-        const addButtons = Array.from(document.querySelectorAll('button, a'))
-            .filter(el => el.offsetParent !== null && el.innerText.trim() === 'Tambah');
+        const parsed = JSON.parse(raw);
+        // Kompatibilitas mundur jika data lama masih flat array
+        const rowsData = (Array.isArray(parsed) && parsed.length > 0 && !Array.isArray(parsed[0]))
+            ? parsed.map(item => item ? [item] : [])
+            : parsed;
 
-        if (addButtons.length === 0) {
-            showToastNotification('Tombol Tambah tidak ditemukan di halaman ini', 'warning');
-            return { success: false, reason: 'Tombol Tambah tidak ditemukan' };
+        const rows = getRencanaAksiRows();
+        const totalToPaste = rowsData.reduce((sum, items) => sum + (Array.isArray(items) ? items.length : 0), 0);
+
+        if (rows.length === 0 || totalToPaste === 0) {
+            showToastNotification('Tombol Tambah atau data Rencana Aksi tidak ditemukan', 'warning');
+            return { success: false, reason: 'Data/baris tidak ditemukan' };
         }
 
         let diproses = 0;
-        for (let i = 0; i < addButtons.length; i++) {
-            const item = dataRencanaAksi[i];
-            if (!item) break;
+        for (let i = 0; i < rows.length; i++) {
+            const rowItems = rowsData[i];
+            if (!Array.isArray(rowItems) || rowItems.length === 0) {
+                // Baris kosong pada data yang disalin -> skip agar urutan baris RHK tetap sinkron
+                continue;
+            }
 
-            diproses++;
-            setStatus(`Menempel Aksi [${diproses}/${addButtons.length}]...`, 'working');
-            addButtons[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
-            addButtons[i].click();
-            await sleep(900);
+            for (const item of rowItems) {
+                if (!item) continue;
 
-            const modal = getActiveModal();
-            if (!modal) continue;
+                const addBtn = Array.from(rows[i].tdAksi.querySelectorAll('button, a'))
+                    .find(el => el.offsetParent !== null && el.innerText.trim() === 'Tambah');
+                if (!addBtn) break;
 
-            const inputs = Array.from(modal.querySelectorAll('input:not([type="hidden"]), textarea'));
-            const inputRencana = modal.querySelector('textarea, input[name="rencana_aksi"]') || inputs[0];
-            const inputTarget = modal.querySelector('input[name="target"]') || (inputs.length > 1 ? inputs[inputs.length - 1] : null);
+                diproses++;
+                setStatus(`Menempel Aksi [${diproses}/${totalToPaste}]...`, 'working');
+                addBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                addBtn.click();
+                await sleep(900);
 
-            if (inputRencana) setReactValue(inputRencana, item.rencana);
-            if (inputTarget) setReactValue(inputTarget, item.target);
-            await sleep(600);
+                const modal = getActiveModal();
+                if (!modal) continue;
 
-            const okBtn = Array.from(modal.querySelectorAll('button, input[type="submit"]')).find(el => el.offsetParent !== null && el.innerText.trim() === 'OK');
-            if (okBtn) okBtn.click();
-            await sleep(1500);
+                const inputs = Array.from(modal.querySelectorAll('input:not([type="hidden"]), textarea'));
+                const inputRencana = modal.querySelector('textarea, input[name="rencana_aksi"]') || inputs[0];
+                const inputTarget = modal.querySelector('input[name="target"]') || (inputs.length > 1 ? inputs[inputs.length - 1] : null);
+
+                if (inputRencana) setReactValue(inputRencana, item.rencana);
+                if (inputTarget) setReactValue(inputTarget, item.target);
+                await sleep(600);
+
+                const okBtn = Array.from(modal.querySelectorAll('button, input[type="submit"]')).find(el => el.offsetParent !== null && el.innerText.trim() === 'OK');
+                if (okBtn) okBtn.click();
+                await sleep(1500);
+            }
+        }
+
+        if (diproses === 0) {
+            showToastNotification('Tombol Tambah tidak ditemukan di baris yang sesuai', 'warning');
+            return { success: false, reason: 'Tombol Tambah tidak ditemukan' };
         }
 
         setStatus("Selesai Rencana Aksi!", 'done');

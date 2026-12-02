@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ONE SPACE",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Command center untuk operator sekolah — Authen 2FA & Kinerja Flow dalam satu ruang.",
   "permissions": [
     "storage",
@@ -23,7 +23,11 @@
     "https://sp.datadik.kemdikbud.go.id/*",
     "https://ptk.datadik.kemdikbud.go.id/*",
     "https://sso.datadik.kemdikbud.go.id/*",
-    "*://*.datadik.kemdikbud.go.id/*"
+    "*://*.datadik.kemdikbud.go.id/*",
+    "https://sp.datadik.kemendikdasmen.go.id/*",
+    "https://ptk.datadik.kemendikdasmen.go.id/*",
+    "https://sso.datadik.kemendikdasmen.go.id/*",
+    "*://*.datadik.kemendikdasmen.go.id/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -57,7 +61,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/ekinerja.js-CeSLwwKA.js"
+        "assets/ekinerja.js-Bm67HlWA.js"
       ],
       "matches": [
         "https://e-kinerja.kemdikbud.go.id/*",
@@ -71,13 +75,17 @@
     },
     {
       "js": [
-        "assets/datadik.ts-loader-dbnwfya7.js"
+        "assets/datadik.ts-loader-Bz0uJfJ7.js"
       ],
       "matches": [
         "https://sp.datadik.kemdikbud.go.id/*",
         "https://ptk.datadik.kemdikbud.go.id/*",
         "https://sso.datadik.kemdikbud.go.id/*",
-        "*://*.datadik.kemdikbud.go.id/*"
+        "*://*.datadik.kemdikbud.go.id/*",
+        "https://sp.datadik.kemendikdasmen.go.id/*",
+        "https://ptk.datadik.kemendikdasmen.go.id/*",
+        "https://sso.datadik.kemendikdasmen.go.id/*",
+        "*://*.datadik.kemendikdasmen.go.id/*"
       ],
       "run_at": "document_idle"
     }
@@ -101,20 +109,24 @@
         "https://kinerja.bkn.go.id/*"
       ],
       "resources": [
-        "assets/ekinerja.js-CeSLwwKA.js"
+        "assets/ekinerja.js-Bm67HlWA.js"
       ],
       "use_dynamic_url": false
     },
     {
       "matches": [
         "*://*.datadik.kemdikbud.go.id/*",
+        "*://*.datadik.kemendikdasmen.go.id/*",
         "https://ptk.datadik.kemdikbud.go.id/*",
+        "https://ptk.datadik.kemendikdasmen.go.id/*",
         "https://sp.datadik.kemdikbud.go.id/*",
-        "https://sso.datadik.kemdikbud.go.id/*"
+        "https://sp.datadik.kemendikdasmen.go.id/*",
+        "https://sso.datadik.kemdikbud.go.id/*",
+        "https://sso.datadik.kemendikdasmen.go.id/*"
       ],
       "resources": [
         "assets/_commonjsHelpers-CqkleIqs.js",
-        "assets/datadik.ts-RtfbWYXq.js"
+        "assets/datadik.ts-CMUCPhbG.js"
       ],
       "use_dynamic_url": false
     }

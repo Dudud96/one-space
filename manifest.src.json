@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ONE SPACE",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Command center untuk operator sekolah — Authen 2FA & Kinerja Flow dalam satu ruang.",
   "permissions": [
     "storage",
@@ -23,7 +23,11 @@
     "https://sp.datadik.kemdikbud.go.id/*",
     "https://ptk.datadik.kemdikbud.go.id/*",
     "https://sso.datadik.kemdikbud.go.id/*",
-    "*://*.datadik.kemdikbud.go.id/*"
+    "*://*.datadik.kemdikbud.go.id/*",
+    "https://sp.datadik.kemendikdasmen.go.id/*",
+    "https://ptk.datadik.kemendikdasmen.go.id/*",
+    "https://sso.datadik.kemendikdasmen.go.id/*",
+    "*://*.datadik.kemendikdasmen.go.id/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -70,7 +74,11 @@
         "https://sp.datadik.kemdikbud.go.id/*",
         "https://ptk.datadik.kemdikbud.go.id/*",
         "https://sso.datadik.kemdikbud.go.id/*",
-        "*://*.datadik.kemdikbud.go.id/*"
+        "*://*.datadik.kemdikbud.go.id/*",
+        "https://sp.datadik.kemendikdasmen.go.id/*",
+        "https://ptk.datadik.kemendikdasmen.go.id/*",
+        "https://sso.datadik.kemendikdasmen.go.id/*",
+        "*://*.datadik.kemendikdasmen.go.id/*"
       ],
       "js": ["src/content/datadik.ts"],
       "run_at": "document_idle"

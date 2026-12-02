@@ -146,6 +146,18 @@ export const AuthenPage: React.FC = () => {
               }
 
               async function doExec() {
+                const dlgPeran = document.getElementById('dlgPeran') as HTMLElement | null;
+                if (dlgPeran) {
+                  dlgPeran.style.setProperty('visibility', 'visible', 'important');
+                  if (dlgPeran.style.display === 'none' || window.getComputedStyle(dlgPeran).display === 'none') {
+                    dlgPeran.style.setProperty('display', 'block', 'important');
+                  }
+                  dlgPeran.style.setProperty('opacity', '1', 'important');
+                  dlgPeran.style.setProperty('z-index', '10000', 'important');
+                  dlgPeran.removeAttribute('hidden');
+                  return;
+                }
+
                 const html = document.documentElement.outerHTML;
                 const url = window.location.href;
                 let spMode = false;
